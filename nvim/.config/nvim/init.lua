@@ -95,8 +95,8 @@ keymap.set({ "n", "t" }, "<leader>ot", function() require("opencode").toggle() e
 keymap.set({ "n", "x" }, "go",  function() return require("opencode").operator("@this ") end,        { desc = "Add range to opencode", expr = true })
 keymap.set("n",          "goo", function() return require("opencode").operator("@this ") .. "_" end, { desc = "Add line to opencode", expr = true })
 
-keymap.set("n", "<C-U>", function() require("opencode").command("session.half.page.up") end,   { desc = "Scroll opencode up" })
-keymap.set("n", "<C-D>", function() require("opencode").command("session.half.page.down") end,   { desc = "Scroll opencode down" })
+keymap.set("n", "<up>", function() require("opencode").command("session.half.page.up") end,   { desc = "Scroll opencode up" })
+keymap.set("n", "<down>", function() require("opencode").command("session.half.page.down") end,   { desc = "Scroll opencode down" })
 
 -- Neogit | Git interface
 pack.add { { src = "https://github.com/NeogitOrg/neogit" } }
