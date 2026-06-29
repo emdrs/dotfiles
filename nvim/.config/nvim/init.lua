@@ -84,7 +84,7 @@ vim.cmd.colorscheme "catppuccin-nvim"
 -- opencode.nvim | AI code assistant
 pack.add { { src = "https://github.com/nickjvandyke/opencode.nvim" } }
 
-vim.g.opencode_opts = {}
+vim.g.opencode_opts = { events = { permissions = { enabled = false } } }
 
 vim.o.autoread = true
 
@@ -222,7 +222,7 @@ pack.add { { src = "https://github.com/lervag/vimtex" } }
 vim.g.vimtex_view_method = "skim"
 vim.g.vimtex_compiler_method = "latexmk"
 vim.g.vimtex_compiler_latexmk = {
-    aux_dir = "aux",
+    out_dir = "build",
     options = {
         "-pdf",
         "-shell-escape",
