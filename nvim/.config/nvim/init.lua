@@ -348,3 +348,45 @@ dap.configurations.c = {
 }
 
 dap.configurations.cpp = dap.configurations.c
+dap.configurations.swift = dap.configurations.c
+dap.configurations.objc = dap.configurations.c
+
+pack.add {
+    "https://github.com/wojciech-kulik/xcodebuild.nvim",
+    "https://github.com/folke/snacks.nvim",
+    "https://github.com/MunifTanjim/nui.nvim",
+}
+
+require("xcodebuild").setup({
+    integrations = {
+        pymobiledevice = {
+            enabled = false,
+        }
+    }
+})
+
+require("snacks").setup {
+    image = {
+      enabled = true,
+    }
+}
+
+keymap.set("n", "<leader>xb", "<cmd>XcodebuildBuild<CR>",        { desc = "Build"  })
+keymap.set("n", "<leader>xr", "<cmd>XcodebuildBuildRun<CR>",     { desc = "Build"  })
+keymap.set("n", "<leader>xs", "<cmd>XcodebuildSelectDevice<CR>", { desc = "Build"  })
+keymap.set("n", "<leader>xt", "<cmd>XcodebuildTest<CR>",         { desc = "Test"   })
+keymap.set("n", "<leader>xx", "<cmd>XcodebuildCancel<CR>",       { desc = "Cancel" })
+
+pack.add { "https://github.com/vonr/align.nvim" }
+
+vim.keymap.set(
+    'x',
+    'aw',
+    function()
+        require'align'.align_to_string({
+            preview = true,
+            regex = false,
+        })
+    end,
+    NS
+)
