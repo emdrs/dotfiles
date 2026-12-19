@@ -85,6 +85,24 @@ pack.add { { name = "lspconfig", src = "https://github.com/neovim/nvim-lspconfig
 vim.pack.add({ 'https://github.com/saghen/blink.lib', 'https://github.com/saghen/blink.cmp' })
 pack.add { { src = "https://github.com/rafamadriz/friendly-snippets" } }
 
+-- copilot.lua | GitHub Copilot inline suggestions
+pack.add { { src = "https://github.com/zbirenbaum/copilot.lua" } }
+require("copilot").setup({
+  suggestion = {
+    enabled = true,
+    auto_trigger = true,
+    keymap = {
+      accept = "<C-l>",
+      accept_word = false,
+      accept_line = false,
+      next = "<C-j>",
+      prev = "<C-k>",
+      dismiss = "<C-]>",
+    },
+  },
+  panel = { enabled = false },
+})
+
 local cmp = require("blink.cmp")
 -- macOS 27 dyld rejeita dylibs com LINKEDIT desalinhado; strip do rustc quebra o alinhamento (rust-lang/rust#157750)
 vim.env.CARGO_PROFILE_RELEASE_STRIP = "none"
