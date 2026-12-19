@@ -11,7 +11,8 @@ vim.o.tabstop = 4        -- A TAB character looks like 4 spaces
 vim.o.expandtab = true   -- Pressing the TAB key will insert spaces instead of a TAB character
 vim.o.softtabstop = 4    -- Number of spaces inserted instead of a TAB character
 vim.o.shiftwidth = 4     -- Number of spaces inserted when indenting
-vim.o.colorcolumn = "88" -- Set a different color to the column 88 of each line
+vim.o.textwidth = 80     -- Set the default "max" columns per line
+vim.o.colorcolumn = "+1" -- Set a different color to the column textwidth + 1 of each line
 vim.o.ignorecase = true  -- Find text will not be case sensitive
 vim.o.scrolloff = 20
 
