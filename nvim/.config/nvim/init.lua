@@ -2,6 +2,12 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
 vim.filetype.add({ extension = { nell = "nell" } })
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "nell",
+  callback = function(event)
+    vim.bo[event.buf].commentstring = "// %s"
+  end,
+})
 
 local keymap = vim.keymap
 
