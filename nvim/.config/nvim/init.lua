@@ -78,26 +78,50 @@ end, { desc = "Change cwd to buffer's directory" })
 
 local pack = vim.pack
 
+-- lspconfig | LSP client
+pack.add { { name = "lspconfig", src = "https://github.com/neovim/nvim-lspconfig" } }
+
+-- blink.cmp | Completion engine
+vim.pack.add({ 'https://github.com/saghen/blink.lib', 'https://github.com/saghen/blink.cmp' })
+pack.add { { src = "https://github.com/rafamadriz/friendly-snippets" } }
+
+local cmp = require("blink.cmp")
+-- macOS 27 dyld rejeita dylibs com LINKEDIT desalinhado; strip do rustc quebra o alinhamento (rust-lang/rust#157750)
+vim.env.CARGO_PROFILE_RELEASE_STRIP = "none"
+cmp.build():pwait()
+cmp.setup({
+  keymap = { preset = "default" },
+  appearance = { nerd_font_variant = "mono" },
+  sources = { default = { "lsp", "path", "snippets", "buffer" } },
+})
+
+-- LSP | Language Server Protocol
+vim.lsp.config.sourcekit = {
+  capabilities = require("blink.cmp").get_lsp_capabilities(),
+  on_attach = function(client, bufnr)
+    local bufopt = { buffer = bufnr, silent = true, noremap = true }
+    keymap.set("n", "K",       vim.lsp.buf.hover,          bufopt)
+    keymap.set("n", "gd",      vim.lsp.buf.definition,     bufopt)
+    keymap.set("n", "gD",      vim.lsp.buf.declaration,    bufopt)
+    keymap.set("n", "gi",      vim.lsp.buf.implementation, bufopt)
+    keymap.set("n", "gr",      vim.lsp.buf.references,     bufopt)
+    keymap.set("n", "<F2>",    vim.lsp.buf.rename,         bufopt)
+    keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, bufopt)
+  end,
+  cmd = { vim.trim(vim.fn.system("xcrun -f sourcekit-lsp")) },
+}
+vim.lsp.enable("sourcekit")
+
+vim.diagnostic.config({
+  virtual_text = false,
+  virtual_lines = { 
+    current_line = true
+  },
+})
+
 -- Catppuccin | Colorscheme
 pack.add { { src = "https://github.com/catppuccin/nvim" } }
 vim.cmd.colorscheme "catppuccin-nvim"
-
--- opencode.nvim | AI code assistant
-pack.add { { src = "https://github.com/nickjvandyke/opencode.nvim" } }
-
-vim.g.opencode_opts = { events = { permissions = { enabled = false } } }
-
-vim.o.autoread = true
-
-keymap.set({ "n", "v", "x" }, "<leader>oa", function() require("opencode").ask("@this: ", { submit = true }) end, { desc = "Ask opencode…" })
-keymap.set({ "n", "x" }, "<leader>ox", function() require("opencode").select() end,                          { desc = "Execute opencode action…" })
-keymap.set({ "n", "t" }, "<leader>ot", function() require("opencode").toggle() end,                          { desc = "Toggle opencode" })
-
-keymap.set({ "n", "x" }, "go",  function() return require("opencode").operator("@this ") end,        { desc = "Add range to opencode", expr = true })
-keymap.set("n",          "goo", function() return require("opencode").operator("@this ") .. "_" end, { desc = "Add line to opencode", expr = true })
-
-keymap.set("n", "<up>", function() require("opencode").command("session.half.page.up") end,   { desc = "Scroll opencode up" })
-keymap.set("n", "<down>", function() require("opencode").command("session.half.page.down") end,   { desc = "Scroll opencode down" })
 
 -- Neogit | Git interface
 pack.add { { src = "https://github.com/NeogitOrg/neogit" } }
@@ -122,9 +146,10 @@ require("neogit").setup {
   },
 }
 
-keymap.set("n", "<leader>gg",
-    function() require("neogit").open({ kind = "floating" }) end,
-    { desc = "Open Neogit" })
+keymap.set("n", "<leader>gg", function()
+    require("neogit").open({ kind = "floating" })
+    vim.opt_local.wrap = true
+    end, { desc = "Open Neogit" })
 
 -- nvim-tmux-navigation | Navigate between nvim and tmux panes
 pack.add { { src = "https://github.com/alexghergh/nvim-tmux-navigation" } }
