@@ -1,0 +1,16 @@
+{
+  "name": "tree-sitter-nell",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the Nell programming language",
+  "main": "grammar.js",
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "tree-sitter": [
+    { "scope": "source.nell", "file-types": ["nell"] }
+  ],
+  "devDependencies": {
+    "tree-sitter-cli": "^0.26.7"
+  }
+}

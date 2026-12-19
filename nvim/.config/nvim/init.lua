@@ -1,6 +1,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+vim.filetype.add({ extension = { nell = "nell" } })
+
 local keymap = vim.keymap
 
 -- Some basic configs
@@ -17,6 +19,13 @@ vim.o.ignorecase = true  -- Find text will not be case sensitive
 vim.o.scrolloff = 20
 
 vim.g.c_syntax_for_h = 1 -- Detect .h as c, not cpp
+
+-- Local Tree-sitter parser and queries for the Nell language.
+local nell_parser = vim.fn.stdpath("config") .. "/tree-sitter-nell/parser/nell.so"
+if vim.uv.fs_stat(nell_parser) then
+  vim.treesitter.language.add("nell", { path = nell_parser })
+end
+vim.treesitter.language.register("nell", "nell")
 
 vim.opt.laststatus = 3   -- Set statusline to unique and global
 
