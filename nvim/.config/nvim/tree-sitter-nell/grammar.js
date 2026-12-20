@@ -5,7 +5,7 @@ module.exports = grammar({
 
   word: $ => $.identifier,
 
-  conflicts: $ => [[$.return_statement], [$._top_level, $._statement], [$.type, $._expression]],
+  conflicts: $ => [[$.return_statement], [$._top_level, $._statement], [$.type, $._expression], [$.binary_expression, $.unary_expression, $.postfix_expression]],
 
   rules: {
     source_file: $ => repeat($._top_level),
@@ -60,9 +60,10 @@ module.exports = grammar({
     _expression: $ => choice($.binary_expression, $.unary_expression, $.call_expression,
       $.member_expression, $.index_expression, $.cast_expression, $.array_expression,
       $.parenthesized_expression, $.new_expression, $.sizeof_expression, $.alloc_expression,
-      $.identifier, $.number, $.string, $.boolean, $.null),
+      $.postfix_expression, $.identifier, $.number, $.string, $.boolean, $.null),
     binary_expression: $ => prec.left(1, seq($._expression, $._operator, $._expression)),
     unary_expression: $ => prec(2, seq(choice("!", "-", "+", "*", "&", "++", "--"), $._expression)),
+    postfix_expression: $ => prec(4, seq($._expression, choice("++", "--"))),
     call_expression: $ => prec(3, seq(field("function", $._expression), "(", optional(commaSep1(choice($.named_argument, $._expression))), ")")),
     named_argument: $ => seq($.identifier, ":", $._expression),
     member_expression: $ => prec.left(3, seq($._expression, ".", optional(field("member", $.identifier)))),

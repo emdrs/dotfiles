@@ -89,7 +89,7 @@
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "scrollBeforeEOF": {
-      "rev": "3d95af370e9428731307ace3cdddbfc3167694a3",
+      "rev": "68fe65927fd5800c092df5444e45850e91900205",
       "src": "https://github.com/emdrs/scrollBeforeEOF"
     },
     "snacks.nvim": {

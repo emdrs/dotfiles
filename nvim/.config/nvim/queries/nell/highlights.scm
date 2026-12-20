@@ -6,6 +6,7 @@
 ] @keyword
 (break_statement) @keyword
 (continue_statement) @keyword
+(if_statement "if" @keyword)
 
 ["true" "false"] @boolean
 (null) @constant.builtin
