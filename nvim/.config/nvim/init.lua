@@ -119,12 +119,13 @@ pack.add { { name = "lspconfig", src = "https://github.com/neovim/nvim-lspconfig
 
 -- copilot.lua | GitHub Copilot inline suggestions
 pack.add { { src = "https://github.com/zbirenbaum/copilot.lua" } }
-require("copilot").setup({
+local copilot = require("copilot")
+copilot.setup({
   suggestion = {
     enabled = true,
     auto_trigger = true,
     keymap = {
-      accept = "<C-l>",
+      accept = false,
       accept_word = false,
       accept_line = false,
       next = "<C-j>",
@@ -135,6 +136,82 @@ require("copilot").setup({
   panel = { enabled = false },
 })
 
+-- codex-complete.nvim | Inline completions through the ChatGPT Codex subscription
+pack.add { { src = "https://github.com/joegoggin/codex-complete.nvim" } }
+local codex_complete = require("codex_complete")
+codex_complete.setup({
+  auto_trigger = true,
+  enabled = false,
+  codex = {
+    model = "gpt-6-luna",
+    effort = "low",
+  },
+  keymaps = {
+    accept = false,
+    trigger = "<C-g>",
+  },
+  filetypes = {
+    allow = {
+      "bash", "c", "cmake", "cpp", "css", "cuda", "dart", "dockerfile",
+      "elixir", "elm", "erlang", "fish", "go", "graphql", "haskell",
+      "html", "java", "javascript", "javascriptreact", "json", "jsonc",
+      "julia", "kotlin", "lua", "make", "nell", "nix", "objc", "ocaml",
+      "perl", "php", "proto", "python", "r", "ruby", "rust", "scala",
+      "scss", "sh", "solidity", "sql", "svelte", "swift", "terraform",
+      "toml", "tsx", "typescript", "typescriptreact", "vim", "vue", "xml",
+      "yaml", "zig", "zsh",
+    },
+  },
+})
+
+-- Troca entre copilot, codex-complete e desativado
+local completion_mode = 1 -- 1: Copilot, 2: Codex, 0: Disabled
+local copilot_suggestion = require("copilot.suggestion")
+
+keymap.set("i", "<C-l>", function()
+  if completion_mode == 1 then
+    if copilot_suggestion.is_visible() then
+      copilot_suggestion.accept()
+      return
+    end
+  elseif completion_mode == 2 then
+    if codex_complete.accept() then
+      return
+    end
+  end
+
+  local keys = vim.api.nvim_replace_termcodes("<C-l>", true, false, true)
+  vim.api.nvim_feedkeys(keys, "n", false)
+end, { silent = true, desc = "Accept active AI completion" })
+
+local function switch_code_completion()
+  completion_mode = (completion_mode + 1) % 3
+  local copilot_enabled = completion_mode == 1
+  local codex_enabled = completion_mode == 2
+
+  if copilot_enabled then
+    copilot_suggestion.setup()
+  else
+    if copilot_suggestion.is_visible() then
+      copilot_suggestion.dismiss()
+    end
+    copilot_suggestion.teardown()
+  end
+
+  if codex_enabled then
+    codex_complete.enable()
+  else
+    codex_complete.disable()
+  end
+
+  local mode_name = copilot_enabled and "Copilot"
+    or codex_enabled and "Codex"
+    or "Disabled"
+  vim.notify("Code completion: " .. mode_name, vim.log.levels.INFO)
+end
+
+keymap.set("n", "<leader>scc", switch_code_completion, { desc = "Switch code completion" })
+
 -- blink.cmp | Completion engine
 pack.add { 'https://github.com/saghen/blink.lib', 'https://github.com/saghen/blink.cmp' }
 pack.add { { src = "https://github.com/rafamadriz/friendly-snippets" } }
@@ -142,11 +219,18 @@ pack.add { { src = "https://github.com/rafamadriz/friendly-snippets" } }
 local cmp = require("blink.cmp")
 -- macOS 27 dyld rejeita dylibs com LINKEDIT desalinhado; strip do rustc quebra o alinhamento (rust-lang/rust#157750)
 vim.env.CARGO_PROFILE_RELEASE_STRIP = "none"
-cmp.build():pwait()
+if not cmp.library_available() then
+  cmp.build():pwait()
+end
 cmp.setup({
-  keymap = { preset = "default" },
+  keymap = {
+    preset = "default",
+  },
   appearance = { nerd_font_variant = "mono" },
-  sources = { default = { "lsp", "path", "snippets", "buffer" } },
+  sources = {
+    default = { "lsp", "path", "snippets", "buffer" },
+  },
+  completion = { trigger = { prefetch_on_insert = false } },
 })
 
 -- LSP | Language Server Protocol

@@ -12,6 +12,10 @@
       "rev": "fd9a48ebbe6ec30d5dfcc5b42c243941ccdca1aa",
       "src": "https://github.com/saghen/blink.lib"
     },
+    "codex-complete.nvim": {
+      "rev": "19f4afa1352e80147d34132afd546ddfee147e78",
+      "src": "https://github.com/joegoggin/codex-complete.nvim"
+    },
     "compile-mode.nvim": {
       "rev": "ab47d18a95b8f90ecc46f45541bc76e242696234",
       "src": "https://github.com/ej-shafran/compile-mode.nvim"
@@ -39,6 +43,10 @@
     "lspconfig": {
       "rev": "046b1a797af1effe8e0474b9af9657a3761ec58a",
       "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "minuet-ai.nvim": {
+      "rev": "3f925afd14575322af5ac48eb3039e294d153807",
+      "src": "https://github.com/milanglacier/minuet-ai.nvim"
     },
     "multiple-cursors.nvim": {
       "rev": "eae76d4c5f7ede2d45746dc2affb5e7a139e4aa8",
@@ -81,7 +89,7 @@
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "scrollBeforeEOF": {
-      "rev": "4373cfafdb84f55bc25bd68c31b3778212d14359",
+      "rev": "3d95af370e9428731307ace3cdddbfc3167694a3",
       "src": "https://github.com/emdrs/scrollBeforeEOF"
     },
     "snacks.nvim": {
