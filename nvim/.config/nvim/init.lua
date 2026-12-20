@@ -87,18 +87,35 @@ keymap.set("n", "<leader>cd", function() -- Change working directory
     end)
 end, { desc = "Change cwd to buffer's directory" })
 
-----------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 --- Plugins
-----------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 local pack = vim.pack
 
+-- Catppuccin | Colorscheme
+pack.add { { src = "https://github.com/catppuccin/nvim" } }
+vim.cmd.colorscheme "catppuccin-nvim"
+
+-- oil.nvim | File explorer
+pack.add { { src = "https://github.com/stevearc/oil.nvim" } }
+require("oil").setup {
+    default_file_explorer = true,
+    delete_to_trash = true,
+    columns = { "permissions", "size", "mtime" },
+    skip_confirm_for_simple_edits = true,
+    view_options = { show_hidden = true },
+    use_default_keymaps = false,
+    keymaps = {
+        ["<CR>"] = "actions.select",
+        ["-"] = { "actions.parent", mode = "n" },
+    }
+}
+
+keymap.set("n", "-", "<cmd>Oil<CR>", { desc = "Open oil file explorer" })
+
 -- lspconfig | LSP client
 pack.add { { name = "lspconfig", src = "https://github.com/neovim/nvim-lspconfig" } }
-
--- blink.cmp | Completion engine
-vim.pack.add({ 'https://github.com/saghen/blink.lib', 'https://github.com/saghen/blink.cmp' })
-pack.add { { src = "https://github.com/rafamadriz/friendly-snippets" } }
 
 -- copilot.lua | GitHub Copilot inline suggestions
 pack.add { { src = "https://github.com/zbirenbaum/copilot.lua" } }
@@ -117,6 +134,10 @@ require("copilot").setup({
   },
   panel = { enabled = false },
 })
+
+-- blink.cmp | Completion engine
+pack.add { 'https://github.com/saghen/blink.lib', 'https://github.com/saghen/blink.cmp' }
+pack.add { { src = "https://github.com/rafamadriz/friendly-snippets" } }
 
 local cmp = require("blink.cmp")
 -- macOS 27 dyld rejeita dylibs com LINKEDIT desalinhado; strip do rustc quebra o alinhamento (rust-lang/rust#157750)
@@ -151,10 +172,6 @@ vim.diagnostic.config({
     current_line = true
   },
 })
-
--- Catppuccin | Colorscheme
-pack.add { { src = "https://github.com/catppuccin/nvim" } }
-vim.cmd.colorscheme "catppuccin-nvim"
 
 -- Neogit | Git interface
 pack.add { { src = "https://github.com/NeogitOrg/neogit" } }
@@ -200,23 +217,6 @@ keymap.set({ "n", "t" }, "<C-l>", nvim_tmux_nav.NvimTmuxNavigateRight)
 -- scrollBeforeEOF | Keep scrolloff at bottom of file
 pack.add { { src = "https://github.com/emdrs/scrollBeforeEOF" } }
 require("scrollBeforeEOF").setup()
-
--- oil.nvim | File explorer
-pack.add { { src = "https://github.com/stevearc/oil.nvim" } }
-require("oil").setup {
-    default_file_explorer = true,
-    delete_to_trash = true,
-    columns = { "permissions", "size", "mtime" },
-    skip_confirm_for_simple_edits = true,
-    view_options = { show_hidden = true },
-    use_default_keymaps = false,
-    keymaps = {
-        ["<CR>"] = "actions.select",
-        ["-"] = { "actions.parent", mode = "n" },
-    }
-}
-
-keymap.set("n", "-", "<cmd>Oil<CR>", { desc = "Open oil file explorer" })
 
 -- multiple-cursors.nvim | Multiple cursors
 pack.add { { src = "https://github.com/brenton-leighton/multiple-cursors.nvim" } }
