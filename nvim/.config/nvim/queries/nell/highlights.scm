@@ -13,17 +13,19 @@
 ["new" "sizeof" "alloc"] @function.builtin
 
 (identifier) @variable
+((identifier) @variable.builtin (#eq? @variable.builtin "self"))
 (function_definition name: (identifier) @function)
 (parameter name: (identifier) @variable.parameter)
 (struct_declaration name: (identifier) @type)
 (enum_declaration name: (identifier) @type)
-(enum_variant name: (identifier) @constant)
+(new_expression (identifier) @type)
+(enum_variant name: (identifier) @variable)
 (field_declaration name: (identifier) @variable.member)
 (variable_declaration name: (identifier) @variable)
 (type name: (identifier) @type)
 (named_block_name) @attribute
 (call_expression function: (identifier) @function.call)
-(member_expression member: (identifier) @property)
+(member_expression member: (identifier) @variable.member)
 (number) @number
 (string) @string
 (line_comment) @comment
@@ -36,3 +38,5 @@
 
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 ["," ":" ";" "."] @punctuation.delimiter
+
+":=" @punctuation.delimiter
